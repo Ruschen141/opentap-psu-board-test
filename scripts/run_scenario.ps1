@@ -3,9 +3,11 @@
   Test planini secilen simulasyon senaryosuyla calistirir.
 
 .DESCRIPTION
-  Test plani ve kaynak kod DEGISMEZ. Betik yalnizca OpenTAP'in PythonVisa ayarindaki
-  pyvisa-sim backend'ini (Settings\PythonVisa.xml -> Backend) secilen YAML'a yonlendirir,
-  ardindan "tap run" ile plani calistirir.
+  Test plani ve kaynak kod DEGISMEZ. Betik yalnizca OpenTAP'teki "PSU Board Simulasyonu"
+  ayarinin Senaryo degerini degistirir (Settings\PSU Board Test\PSU Board Simulasyonu.xml) - Editor'daki
+  acilir menunun yaptiginin aynisi - ardindan "tap run" ile plani calistirir. Plan basinda
+  PsuTest.simulation bu degere gore PythonVisa backend'ini "<repo>\sim\<senaryo>.yaml@sim"
+  olarak ayarlar.
 
 .EXAMPLE
   .\scripts\run_scenario.ps1 -Scenario fail_5v
@@ -23,16 +25,29 @@ $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
 $tap = Join-Path $TapDir "tap.exe"
 $plan = Join-Path $repo "plans\PsuBoardTest.TapPlan"
-$pvXml = Join-Path $TapDir "Settings\PythonVisa.xml"
+# OpenTAP ayar dosyasi yolu: Settings\<Display grubu>\<Display adi>.xml
+$simXml = Join-Path $TapDir "Settings\PSU Board Test\PSU Board Simulasyonu.xml"
+New-Item -ItemType Directory -Force (Split-Path $simXml) | Out-Null
 if (-not (Test-Path $tap)) { throw "tap.exe bulunamadi: $tap  (-TapDir ile OpenTAP klasorunu verin)" }
 
 function Set-SimScenario([string]$name) {
     $yaml = Join-Path $repo "sim\$name.yaml"
     if (-not (Test-Path $yaml)) { throw "Senaryo dosyasi yok: $yaml" }
-    [xml]$x = Get-Content $pvXml -Raw
-    $x.PyVisaSettings.Backend = "$yaml@sim"
-    $x.PyVisaSettings.LoadFirst = "true"
-    $x.Save($pvXml)
+    if (-not (Test-Path $simXml)) {
+        Set-Content -Path $simXml -Encoding ascii -Value @"
+<?xml version="1.0" encoding="utf-8"?>
+<SimulationSettings type="PsuTest.simulation.SimulationSettings">
+  <UseSimulation>true</UseSimulation>
+  <Scenario>pass</Scenario>
+  <SimFolder></SimFolder>
+  <ReloadEachRun>true</ReloadEachRun>
+</SimulationSettings>
+"@
+    }
+    [xml]$x = Get-Content $simXml -Raw
+    $x.SimulationSettings.Scenario = $name
+    $x.SimulationSettings.UseSimulation = "true"
+    $x.Save($simXml)
 }
 
 $list = if ($Scenario -eq "all") { "pass", "fail_5v", "fail_3v3", "dmm_no_response", "psu_output_stuck" } else { @($Scenario) }
