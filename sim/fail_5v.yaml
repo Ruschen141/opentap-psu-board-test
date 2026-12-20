@@ -1,4 +1,4 @@
-﻿# SENARYO: FAIL_5V - 5 V cikis limit disinda (asiri gerilim)
+# SENARYO: FAIL_5V - 5 V cikis limit disinda (asiri gerilim)
 #   Kanal 101 -> 5 V ray   : 5.430 V  (limit 4.75 .. 5.25)  -> FAIL
 #   Kanal 102 -> 3.3 V ray : 3.301 V  (limit 3.135 .. 3.465)
 spec: "1.1"

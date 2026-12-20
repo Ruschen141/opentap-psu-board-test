@@ -1,0 +1,10 @@
+﻿Timestamp,Scenario,Step,Parameter,Value,Unit,LowLimit,HighLimit,StepResult,OverallResult,ErrorMessage
+2026-12-20 22:10:25.428,pass,1. Cihaz kimliklerini oku,PSU IDN,"ANTSIS-SIM,PSU-3005,SN-PSU-0001,1.0.0",,,,PASS,PASS,
+2026-12-20 22:10:25.439,pass,1. Cihaz kimliklerini oku,DMM IDN,"ANTSIS-SIM,DMM-6500,SN-DMM-0001,1.0.0",,,,PASS,PASS,
+2026-12-20 22:10:25.446,pass,2. Guc kaynagini ayarla,Gerilim ayari,12,V,11.999,12.001,PASS,PASS,
+2026-12-20 22:10:25.447,pass,2. Guc kaynagini ayarla,Akim limiti ayari,0.5,A,0.499,0.501,PASS,PASS,
+2026-12-20 22:10:25.452,pass,3. Guc kaynagi cikisini ac,Cikis ON,1,,,,PASS,PASS,
+2026-12-20 22:10:25.454,pass,4a. 5 V cikisini olc,5V cikis gerilimi,5.012,V,4.75,5.25,PASS,PASS,
+2026-12-20 22:10:25.459,pass,4b. 3.3 V cikisini olc,3.3V cikis gerilimi,3.297,V,3.135,3.465,PASS,PASS,
+2026-12-20 22:10:25.465,pass,5. Genel sonuc,Genel sonuc,PASS,,,,PASS,PASS,
+2026-12-20 22:10:25.467,pass,6. Guc kaynagi cikisini kapat,Cikis OFF,0,,,,PASS,PASS,

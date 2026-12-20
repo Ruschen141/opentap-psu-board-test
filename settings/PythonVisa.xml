@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PyVisaSettings type="PythonVisa.PyVisa.PyVisaSettings">
+  <LoadFirst>true</LoadFirst>
+  <Backend>{REPO}\sim\pass.yaml@sim</Backend>
+  <Package.Dependencies>
+    <Package Name="PythonVisa" Version="^1.0.0+4501b527" />
+    <Package Name="OpenTAP" Version="^9.35.3+0200ae73" />
+  </Package.Dependencies>
+</PyVisaSettings>

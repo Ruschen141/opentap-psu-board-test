@@ -1,0 +1,10 @@
+﻿Timestamp,Scenario,Step,Parameter,Value,Unit,LowLimit,HighLimit,StepResult,OverallResult,ErrorMessage
+2026-12-20 22:10:33.974,dmm_no_response,1. Cihaz kimliklerini oku,PSU IDN,"ANTSIS-SIM,PSU-3005,SN-PSU-0001,1.0.0",,,,PASS,ERROR,
+2026-12-20 22:10:33.988,dmm_no_response,1. Cihaz kimliklerini oku,DMM IDN,"ANTSIS-SIM,DMM-6500,SN-DMM-0001,1.0.0",,,,PASS,ERROR,
+2026-12-20 22:10:34.002,dmm_no_response,2. Guc kaynagini ayarla,Gerilim ayari,12,V,11.999,12.001,PASS,ERROR,
+2026-12-20 22:10:34.003,dmm_no_response,2. Guc kaynagini ayarla,Akim limiti ayari,0.5,A,0.499,0.501,PASS,ERROR,
+2026-12-20 22:10:34.008,dmm_no_response,3. Guc kaynagi cikisini ac,Cikis ON,1,,,,PASS,ERROR,
+2026-12-20 22:10:36.030,dmm_no_response,4a. 5 V cikisini olc,5V cikis gerilimi,,V,4.75,5.25,ERROR,ERROR,VisaIOError: VI_ERROR_TMO (-1073807339): Timeout expired before operation completed.
+2026-12-20 22:10:36.034,dmm_no_response,4b. 3.3 V cikisini olc,-,,,,,SKIPPED,ERROR,onceki adimda hata olustugu icin calistirilmadi
+2026-12-20 22:10:36.049,dmm_no_response,5. Genel sonuc,Genel sonuc,ERROR,,,,ERROR,ERROR,4a. 5 V cikisini olc: VisaIOError: VI_ERROR_TMO (-1073807339): Timeout expired before operation completed.
+2026-12-20 22:10:36.053,dmm_no_response,6. Guc kaynagi cikisini kapat,Cikis OFF,0,,,,PASS,ERROR,

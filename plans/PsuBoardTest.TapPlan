@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="PsuTest.steps.SafeTestSequence" Id="86c797f2-8dec-48e2-ad71-dc49ce3856de">
+      <Psu type="PsuTest.instruments.ScpiPowerSupply" Source="OpenTap.InstrumentSettings">PSU</Psu>
+      <Name Metadata="Step Name">PSU Karti Testi (guvenli sonlandirmali)</Name>
+      <ChildTestSteps>
+        <TestStep type="PsuTest.steps.IdentifyInstruments" Id="e53cb7a1-b15b-4d78-9e3a-4fcc52c40e43">
+          <Psu type="PsuTest.instruments.ScpiPowerSupply" Source="OpenTap.InstrumentSettings">PSU</Psu>
+          <Dmm type="PsuTest.instruments.ScpiMultimeter" Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <AlwaysRun>false</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">1. Cihaz kimliklerini oku</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="PsuTest.steps.ConfigurePowerSupply" Id="cfbdc510-2754-468f-bb59-c1282bb98eb5">
+          <Psu type="PsuTest.instruments.ScpiPowerSupply" Source="OpenTap.InstrumentSettings">PSU</Psu>
+          <Voltage Parameter="InputVoltage">12</Voltage>
+          <CurrentLimit Parameter="CurrentLimit">0.5</CurrentLimit>
+          <ResetFirst>true</ResetFirst>
+          <ReadbackTolerance>0.001</ReadbackTolerance>
+          <AlwaysRun>false</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">2. Guc kaynagini ayarla</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="PsuTest.steps.PsuOutputOn" Id="f598c52e-2cec-45a2-8f1b-52c50de982d5">
+          <Psu type="PsuTest.instruments.ScpiPowerSupply" Source="OpenTap.InstrumentSettings">PSU</Psu>
+          <AlwaysRun>false</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">3. Guc kaynagi cikisini ac</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="PsuTest.steps.MeasureRail" Id="f7757bdd-9615-4441-9aab-4747c34917b9">
+          <Dmm type="PsuTest.instruments.ScpiMultimeter" Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <RailName>5V</RailName>
+          <Channel>101</Channel>
+          <Nominal>5</Nominal>
+          <LowLimit Parameter="Limit5V_Low">4.75</LowLimit>
+          <HighLimit Parameter="Limit5V_High">5.25</HighLimit>
+          <Measured>0</Measured>
+          <AlwaysRun>false</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">4a. 5 V cikisini olc</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="PsuTest.steps.MeasureRail" Id="95958a7a-9958-4b2b-8cc3-88587f87acae">
+          <Dmm type="PsuTest.instruments.ScpiMultimeter" Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <RailName>3.3V</RailName>
+          <Channel>102</Channel>
+          <Nominal>3.3</Nominal>
+          <LowLimit Parameter="Limit3V3_Low">3.135</LowLimit>
+          <HighLimit Parameter="Limit3V3_High">3.465</HighLimit>
+          <Measured>0</Measured>
+          <AlwaysRun>false</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">4b. 3.3 V cikisini olc</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="PsuTest.steps.OverallResult" Id="ae3e5150-1d36-41e1-89c4-595b21b1c82c">
+          <AlwaysRun>true</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">5. Genel sonuc</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="PsuTest.steps.PsuOutputOff" Id="c595907b-6572-4064-8a13-9d90ba5f8dad">
+          <Psu type="PsuTest.instruments.ScpiPowerSupply" Source="OpenTap.InstrumentSettings">PSU</Psu>
+          <AlwaysRun>true</AlwaysRun>
+          <ErrorMessage></ErrorMessage>
+          <Name Metadata="Step Name">6. Guc kaynagi cikisini kapat</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+  </Steps>
+  <Limit5V_Low>4.75</Limit5V_Low>
+  <Limit5V_High>5.25</Limit5V_High>
+  <CurrentLimit>0.5</CurrentLimit>
+  <InputVoltage>12</InputVoltage>
+  <Limit3V3_Low>3.135</Limit3V3_Low>
+  <Limit3V3_High>3.465</Limit3V3_High>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.35.3+0200ae73" />
+  </Package.Dependencies>
+</TestPlan>

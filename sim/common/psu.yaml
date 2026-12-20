@@ -1,10 +1,16 @@
 # Sanal programlanabilir DC guc kaynagi (tek kanal, 0-30 V / 0-5 A)
-# Tum senaryolar bu ortak tanimi "filename: common/psu.yaml" ile kullanir.
+# Senaryolar bu dosyadaki cihazlari "filename: common/psu.yaml" ile kullanir.
+#
+#   psu               : normal calisan guc kaynagi
+#   psu_output_stuck  : cikis rolesi yapisik, cikis KAPATILAMAYAN guc kaynagi (OUTP 0 reddedilir) -> guvenli
+#                       sonlandirma hatasi senaryosu (psu_output_stuck.yaml)
+#
+# Ortak bloklar YAML anchor (&) / alias (*) ile paylasilir.
 spec: "1.1"
 
 devices:
   psu:
-    eom:
+    eom: &eom
       TCPIP SOCKET:
         q: "\n"
         r: "\n"
@@ -19,14 +25,14 @@ devices:
         r: "\n"
 
     # Gecersiz komut/parametre: cevap verilmez, hata kuyruga yazilir (gercek SCPI cihaz davranisi)
-    error:
+    error: &error
       error_queue:
         - q: "SYST:ERR?"
           default: '+0,"No error"'
           command_error: '-100,"Command error"'
           query_error: '-420,"Query UNTERMINATED"'
 
-    dialogues:
+    dialogues: &dialogues
       - q: "*IDN?"
         r: "ANTSIS-SIM,PSU-3005,SN-PSU-0001,1.0.0"
       - q: "*RST"
@@ -35,7 +41,7 @@ devices:
         r: "1"
 
     properties:
-      voltage:            # cikis gerilimi ayari [V]
+      voltage: &voltage   # cikis gerilimi ayari [V]
         default: 0.0
         getter:
           q: "VOLT?"
@@ -47,7 +53,7 @@ devices:
           max: 30
           type: float
 
-      current_limit:      # akim limiti [A]
+      current_limit: &current_limit   # akim limiti [A]
         default: 0.1
         getter:
           q: "CURR?"
@@ -68,4 +74,22 @@ devices:
           q: "OUTP {:d}"
         specs:
           valid: [0, 1]
+          type: int
+
+  psu_output_stuck:
+    eom: *eom
+    error: *error
+    dialogues: *dialogues
+    properties:
+      voltage: *voltage
+      current_limit: *current_limit
+      output:             # yapisik cikis rolesi: yalnizca 1 gecerli; OUTP 0 -> "-100,Command error", cikis acik kalir
+        default: 1
+        getter:
+          q: "OUTP?"
+          r: "{:d}"
+        setter:
+          q: "OUTP {:d}"
+        specs:
+          valid: [1]
           type: int

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSettings type="OpenTap.ResultSettings">
+  <PsuReportListener type="PsuTest.report.PsuReportListener" Source="">
+    <ResultsDirectory>{REPO}\results</ResultsDirectory>
+    <IsEnabled>true</IsEnabled>
+    <Name>PSU Rapor</Name>
+  </PsuReportListener>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.35.3+0200ae73" />
+  </Package.Dependencies>
+</ResultSettings>

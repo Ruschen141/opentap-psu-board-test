@@ -1,0 +1,45 @@
+# SENARYO: PSU_OUTPUT_STUCK (ek senaryo) - guvenli sonlandirma hatasi
+#   Olcumler limit icinde (DUT sonucu PASS), fakat guc kaynagi OUTP 0 komutunu reddeder;
+#   cikis acik kalir -> kapatma hatasi AYRICA raporlanir, plan sonucu ERROR.
+spec: "1.1"
+
+devices:
+  dmm:
+    eom:
+      TCPIP SOCKET:
+        q: "\n"
+        r: "\n"
+      TCPIP INSTR:
+        q: "\n"
+        r: "\n"
+      GPIB INSTR:
+        q: "\n"
+        r: "\n"
+      ASRL INSTR:
+        q: "\n"
+        r: "\n"
+    error:
+      error_queue:
+        - q: "SYST:ERR?"
+          default: '+0,"No error"'
+          command_error: '-100,"Command error"'
+          query_error: '-420,"Query UNTERMINATED"'
+    dialogues:
+      - q: "*IDN?"
+        r: "ANTSIS-SIM,DMM-6500,SN-DMM-0001,1.0.0"
+      - q: "*RST"
+      - q: "*CLS"
+      - q: "*OPC?"
+        r: "1"
+      - q: "MEAS:VOLT:DC? (@101)"
+        r: "+5.01200000E+00"
+      - q: "MEAS:VOLT:DC? (@102)"
+        r: "+3.29700000E+00"
+
+resources:
+  # VISA adresleri OpenTAP'teki cihaz ayarlariyla ayni olmali
+  TCPIP0::192.168.10.11::5025::SOCKET:
+    device: psu_output_stuck
+    filename: common/psu.yaml
+  TCPIP0::192.168.10.12::5025::SOCKET:
+    device: dmm

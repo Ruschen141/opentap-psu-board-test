@@ -1,0 +1,6 @@
+﻿Start,Scenario,OverallResult,Duration_s,Errors,Backend,ReportFile
+2026-12-20 22:10:25,pass,PASS,0.08,,C:\Users\Lenovo\Desktop\Antsis_Task\sim\pass.yaml@sim,20261220_221025_pass_PASS.csv
+2026-12-20 22:10:28,fail_5v,FAIL,0.10,5.4300 V limit disinda [4.75 .. 5.25] V,C:\Users\Lenovo\Desktop\Antsis_Task\sim\fail_5v.yaml@sim,20261220_221028_fail_5v_FAIL.csv
+2026-12-20 22:10:31,fail_3v3,FAIL,0.08,3.0200 V limit disinda [3.135 .. 3.465] V,C:\Users\Lenovo\Desktop\Antsis_Task\sim\fail_3v3.yaml@sim,20261220_221031_fail_3v3_FAIL.csv
+2026-12-20 22:10:33,dmm_no_response,ERROR,2.13,VisaIOError: VI_ERROR_TMO (-1073807339): Timeout expired before operation completed. | onceki adimda hata olustugu icin calistirilmadi,C:\Users\Lenovo\Desktop\Antsis_Task\sim\dmm_no_response.yaml@sim,20261220_221033_dmm_no_response_ERROR.csv
+2026-12-20 22:10:39,psu_output_stuck,ERROR,0.09,"RuntimeError: Cikis OFF yapilamadi, OUTP? = 1. Cihaz hatasi: -100,""Command error""",C:\Users\Lenovo\Desktop\Antsis_Task\sim\psu_output_stuck.yaml@sim,20261220_221039_psu_output_stuck_ERROR.csv

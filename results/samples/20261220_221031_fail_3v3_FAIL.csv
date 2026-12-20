@@ -1,0 +1,10 @@
+﻿Timestamp,Scenario,Step,Parameter,Value,Unit,LowLimit,HighLimit,StepResult,OverallResult,ErrorMessage
+2026-12-20 22:10:31.169,fail_3v3,1. Cihaz kimliklerini oku,PSU IDN,"ANTSIS-SIM,PSU-3005,SN-PSU-0001,1.0.0",,,,PASS,FAIL,
+2026-12-20 22:10:31.179,fail_3v3,1. Cihaz kimliklerini oku,DMM IDN,"ANTSIS-SIM,DMM-6500,SN-DMM-0001,1.0.0",,,,PASS,FAIL,
+2026-12-20 22:10:31.188,fail_3v3,2. Guc kaynagini ayarla,Gerilim ayari,12,V,11.999,12.001,PASS,FAIL,
+2026-12-20 22:10:31.189,fail_3v3,2. Guc kaynagini ayarla,Akim limiti ayari,0.5,A,0.499,0.501,PASS,FAIL,
+2026-12-20 22:10:31.193,fail_3v3,3. Guc kaynagi cikisini ac,Cikis ON,1,,,,PASS,FAIL,
+2026-12-20 22:10:31.195,fail_3v3,4a. 5 V cikisini olc,5V cikis gerilimi,5.008,V,4.75,5.25,PASS,FAIL,
+2026-12-20 22:10:31.197,fail_3v3,4b. 3.3 V cikisini olc,3.3V cikis gerilimi,3.02,V,3.135,3.465,FAIL,FAIL,3.0200 V limit disinda [3.135 .. 3.465] V
+2026-12-20 22:10:31.204,fail_3v3,5. Genel sonuc,Genel sonuc,FAIL,,,,FAIL,FAIL,4b. 3.3 V cikisini olc: 3.0200 V limit disinda [3.135 .. 3.465] V
+2026-12-20 22:10:31.206,fail_3v3,6. Guc kaynagi cikisini kapat,Cikis OFF,0,,,,PASS,FAIL,

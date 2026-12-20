@@ -1,4 +1,4 @@
-﻿# SENARYO: DMM_NO_RESPONSE - multimetre olcum komutuna cevap vermiyor -> ERROR
+# SENARYO: DMM_NO_RESPONSE - multimetre olcum komutuna cevap vermiyor -> ERROR
 #   *IDN? cevaplanir (baglanti var), fakat MEAS:VOLT:DC? dialoglarinda "r:" yok:
 #   pyvisa-sim cevap uretmez, okuma VISA timeout ile sonlanir.
 spec: "1.1"

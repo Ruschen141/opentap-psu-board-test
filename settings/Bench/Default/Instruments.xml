@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<InstrumentSettings type="OpenTap.InstrumentSettings">
+  <ScpiPowerSupply type="PsuTest.instruments.ScpiPowerSupply" Source="">
+    <VisaAddress>TCPIP0::192.168.10.11::5025::SOCKET</VisaAddress>
+    <IoTimeout>2000</IoTimeout>
+    <FinegrainedLock>false</FinegrainedLock>
+    <Lock>false</Lock>
+    <LockRetries>5</LockRetries>
+    <LockHoldoff>0.1</LockHoldoff>
+    <QueryErrorAfterCommand>false</QueryErrorAfterCommand>
+    <SendClearOnConnect>true</SendClearOnConnect>
+    <VerboseLoggingEnabled>true</VerboseLoggingEnabled>
+    <SendIDNOnConnect>true</SendIDNOnConnect>
+    <SendCLSOnConnect>true</SendCLSOnConnect>
+    <Name>PSU</Name>
+  </ScpiPowerSupply>
+  <ScpiMultimeter type="PsuTest.instruments.ScpiMultimeter" Source="">
+    <VisaAddress>TCPIP0::192.168.10.12::5025::SOCKET</VisaAddress>
+    <IoTimeout>2000</IoTimeout>
+    <FinegrainedLock>false</FinegrainedLock>
+    <Lock>false</Lock>
+    <LockRetries>5</LockRetries>
+    <LockHoldoff>0.1</LockHoldoff>
+    <QueryErrorAfterCommand>false</QueryErrorAfterCommand>
+    <SendClearOnConnect>true</SendClearOnConnect>
+    <VerboseLoggingEnabled>true</VerboseLoggingEnabled>
+    <SendIDNOnConnect>true</SendIDNOnConnect>
+    <SendCLSOnConnect>true</SendCLSOnConnect>
+    <Name>DMM</Name>
+  </ScpiMultimeter>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.35.3+0200ae73" />
+  </Package.Dependencies>
+</InstrumentSettings>

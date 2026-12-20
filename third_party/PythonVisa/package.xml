@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  opentap/PythonVisa (MIT, commit 4501b527, 2023-05-26) - yalnizca Python kismi paketlenir.
+  Upstream package.xml'deki PythonVisa.Api.dll, kaynak kodu olmayan bos bir C# projesidir;
+  bu yuzden .NET SDK gerektirmeden yalnizca PyVisa.py ile paketlenmistir.
+  Yama: viOpenDefaultRM / viOpen eszamanli cagrilara karsi kilitlenmistir (bkz. PATCHES.md).
+  Paketleme: scripts\setup.ps1 (tap package create third_party\PythonVisa\package.xml)
+-->
+<Package Name="PythonVisa" xmlns="http://keysight.com/Schemas/tap" Version="1.0.1+4501b527" OS="Windows,Linux,MacOS">
+  <Description>PyVISA / PyVISA-py / PyVISA-sim tabanli OpenTAP VISA saglayicisi (github.com/opentap/PythonVisa @4501b527, thread-safe yamali).</Description>
+  <Owner>Keysight Technologies (upstream)</Owner>
+  <SourceUrl>https://github.com/opentap/PythonVisa</SourceUrl>
+  <Dependencies>
+    <PackageDependency Package="Python" Version="^3.0" />
+  </Dependencies>
+  <Files>
+    <File Path="PythonVisa/PyVisa.py"/>
+    <File Path="PythonVisa/__init__.py"/>
+    <File Path="Packages/PythonVisa/LICENSE" SourcePath="LICENSE"/>
+    <File Path="Packages/PythonVisa/requirements.txt" SourcePath="requirements.txt">
+      <PythonRequirements/>
+    </File>
+  </Files>
+</Package>
