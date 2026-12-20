@@ -9,3 +9,6 @@ results/*
 
 # odev metni repoya konmuyor
 OpenTAP_Teknik_Odev.pdf
+
+# tap package create'in birakti gecici kopyalar
+third_party/PythonVisa/Packages/
