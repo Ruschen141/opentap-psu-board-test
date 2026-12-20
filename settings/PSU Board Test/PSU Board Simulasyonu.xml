@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SimulationSettings type="PsuTest.simulation.SimulationSettings">
+  <UseSimulation>true</UseSimulation>
+  <Scenario>pass</Scenario>
+  <SimFolder></SimFolder>
+  <ReloadEachRun>true</ReloadEachRun>
+</SimulationSettings>
