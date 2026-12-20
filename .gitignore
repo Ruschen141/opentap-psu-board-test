@@ -1,0 +1,11 @@
+﻿__pycache__/
+*.pyc
+.vscode/
+.idea/
+# OpenTAP calisma ciktisi (ornek sonuclar results/samples altinda tutulur)
+results/*
+!results/samples/
+*.TapPackage
+
+# odev metni repoya konmuyor
+OpenTAP_Teknik_Odev.pdf

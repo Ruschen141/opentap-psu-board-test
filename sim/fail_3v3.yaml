@@ -1,0 +1,45 @@
+﻿# SENARYO: FAIL_3V3 - 3.3 V cikis limit disinda (dusuk gerilim)
+#   Kanal 101 -> 5 V ray   : 5.008 V  (limit 4.75 .. 5.25)
+#   Kanal 102 -> 3.3 V ray : 3.020 V  (limit 3.135 .. 3.465)  -> FAIL
+spec: "1.1"
+
+devices:
+  dmm:
+    eom:
+      TCPIP SOCKET:
+        q: "\n"
+        r: "\n"
+      TCPIP INSTR:
+        q: "\n"
+        r: "\n"
+      GPIB INSTR:
+        q: "\n"
+        r: "\n"
+      ASRL INSTR:
+        q: "\n"
+        r: "\n"
+    error:
+      error_queue:
+        - q: "SYST:ERR?"
+          default: '+0,"No error"'
+          command_error: '-100,"Command error"'
+          query_error: '-420,"Query UNTERMINATED"'
+    dialogues:
+      - q: "*IDN?"
+        r: "ANTSIS-SIM,DMM-6500,SN-DMM-0001,1.0.0"
+      - q: "*RST"
+      - q: "*CLS"
+      - q: "*OPC?"
+        r: "1"
+      - q: "MEAS:VOLT:DC? (@101)"
+        r: "+5.00800000E+00"
+      - q: "MEAS:VOLT:DC? (@102)"
+        r: "+3.02000000E+00"
+
+resources:
+  # VISA adresleri OpenTAP'teki cihaz ayarlariyla ayni olmali
+  TCPIP0::192.168.10.11::5025::SOCKET:
+    device: psu
+    filename: common/psu.yaml
+  TCPIP0::192.168.10.12::5025::SOCKET:
+    device: dmm

@@ -1,0 +1,71 @@
+# Sanal programlanabilir DC guc kaynagi (tek kanal, 0-30 V / 0-5 A)
+# Tum senaryolar bu ortak tanimi "filename: common/psu.yaml" ile kullanir.
+spec: "1.1"
+
+devices:
+  psu:
+    eom:
+      TCPIP SOCKET:
+        q: "\n"
+        r: "\n"
+      TCPIP INSTR:
+        q: "\n"
+        r: "\n"
+      GPIB INSTR:
+        q: "\n"
+        r: "\n"
+      ASRL INSTR:
+        q: "\n"
+        r: "\n"
+
+    # Gecersiz komut/parametre: cevap verilmez, hata kuyruga yazilir (gercek SCPI cihaz davranisi)
+    error:
+      error_queue:
+        - q: "SYST:ERR?"
+          default: '+0,"No error"'
+          command_error: '-100,"Command error"'
+          query_error: '-420,"Query UNTERMINATED"'
+
+    dialogues:
+      - q: "*IDN?"
+        r: "ANTSIS-SIM,PSU-3005,SN-PSU-0001,1.0.0"
+      - q: "*RST"
+      - q: "*CLS"
+      - q: "*OPC?"
+        r: "1"
+
+    properties:
+      voltage:            # cikis gerilimi ayari [V]
+        default: 0.0
+        getter:
+          q: "VOLT?"
+          r: "{:+.4E}"
+        setter:
+          q: "VOLT {:.4f}"
+        specs:
+          min: 0
+          max: 30
+          type: float
+
+      current_limit:      # akim limiti [A]
+        default: 0.1
+        getter:
+          q: "CURR?"
+          r: "{:+.4E}"
+        setter:
+          q: "CURR {:.4f}"
+        specs:
+          min: 0
+          max: 5
+          type: float
+
+      output:             # 0 = kapali, 1 = acik
+        default: 0
+        getter:
+          q: "OUTP?"
+          r: "{:d}"
+        setter:
+          q: "OUTP {:d}"
+        specs:
+          valid: [0, 1]
+          type: int
