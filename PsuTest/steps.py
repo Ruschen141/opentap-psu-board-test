@@ -23,6 +23,7 @@ import OpenTap
 from OpenTap import Display, Unit, Verdict
 from System import Double, Int32, String, Boolean
 from System.ComponentModel import Browsable
+from System.Xml.Serialization import XmlIgnore  # cikti alanlari plan dosyasina yazilmasin
 
 from .instruments import ScpiPowerSupply, ScpiMultimeter
 
@@ -79,7 +80,8 @@ class PsuBoardStep(TestStep):
     ErrorMessage = property(String, "")\
         .add_attribute(Display("Hata mesaji", "Adimin son calismasinda olusan hata (salt okunur).", "Sonuc", 99))\
         .add_attribute(OpenTap.Output())\
-        .add_attribute(Browsable(False))
+        .add_attribute(Browsable(False))\
+        .add_attribute(XmlIgnore())
 
     def __init__(self):
         super().__init__()
@@ -309,7 +311,8 @@ class MeasureRail(PsuBoardStep):
     Measured = property(Double, 0.0)\
         .add_attribute(Unit("V"))\
         .add_attribute(Display("Olculen", "Son olculen deger (salt okunur).", "Sonuc", 6))\
-        .add_attribute(OpenTap.Output())
+        .add_attribute(OpenTap.Output())\
+        .add_attribute(XmlIgnore())
 
     def __init__(self):
         super().__init__()
