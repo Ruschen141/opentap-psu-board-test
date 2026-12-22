@@ -418,7 +418,3 @@ Test planı, XML elle yazılmadan, OpenTAP API'si ile (`TestPlan`, `ParameterExt
 ├─ third_party/PythonVisa/       PythonVisa (MIT) + yerel yama
 └─ requirements.txt              Python paketleri
 ```
-
----
-
-*Geliştirme sürecinde yapay zekâ asistanı (Claude) kullanıldı. Ödev metninde serbest bırakılmış.*
