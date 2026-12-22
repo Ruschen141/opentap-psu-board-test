@@ -151,7 +151,7 @@ class SafeTestSequence(TestStep):
     def _fail_safe_shutdown(self):
         if self.Psu is None:
             return
-        self.log.Warning("Kapatma adimi calismadi: fail-safe PSU kapatma uygulanıyor.")
+        self.log.Warning("Kapatma adimi calismadi: fail-safe PSU kapatma uygulaniyor.")
         try:
             self.Psu.set_output(False)
             if self.Psu.is_output_on():
