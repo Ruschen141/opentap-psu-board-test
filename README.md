@@ -113,8 +113,8 @@ Cihaz sınıfları OpenTAP'in `ScpiInstrument` sınıfından türüyor. Bu yüzd
 ### Tek komutla kurulum
 
 ```powershell
-git clone <repo-url> Antsis_Task
-cd Antsis_Task
+git clone https://github.com/Ruschen141/opentap-psu-board-test.git
+cd opentap-psu-board-test
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1             # yalnızca CLI
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -WithEditor # + Keysight grafik Editor
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -WithTui    # + terminal arayüzü
